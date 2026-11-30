@@ -48,6 +48,29 @@ propre, ESLint affiche 0 erreur.
 | `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_BASE_URL` | Variables de Claude Code en local, pas de l'application. |
 | `VERCEL_URL` | Fournie automatiquement par Vercel. |
 
+### Correspondance avec votre `.env` local
+
+| Clé Vercel | Ce qu'il faut mettre |
+|---|---|
+| `DATABASE_URL` | La **même valeur** que `DATABASE_URL` dans votre `.env` (session pooler, port 5432). |
+| `AUTH_SECRET` | La **même valeur** que `AUTH_SECRET` dans votre `.env` (longue chaîne aléatoire). Ce n'est **pas** l'URL du site. |
+| `SUPABASE_URL` | La même valeur que dans `.env`. |
+| `SUPABASE_SERVICE_ROLE_KEY` | La même valeur que dans `.env`. |
+| `NEXT_PUBLIC_SITE_URL` | **Ne pas copier `http://localhost:3000`.** Laissez vide au premier déploiement, puis mettez `https://votre-projet.vercel.app` et redéployez. |
+| `NEXT_PUBLIC_ENABLE_LOCAL_LANGUAGES` | `false` |
+| `ANTHROPIC_API_KEY` | **Absente de votre `.env`** : il faut créer une clé sur console.anthropic.com (voir ci-dessous). |
+| `DIRECT_URL` | **Ne pas ajouter dans Vercel** (uniquement pour les migrations locales). |
+
+### Créer la clé `ANTHROPIC_API_KEY`
+
+1. Ouvrez [console.anthropic.com](https://console.anthropic.com) et connectez-vous.
+2. **API Keys → Create Key**, nom : `voixafrica-vercel`.
+3. Copiez la clé `sk-ant-...` (affichée une seule fois).
+4. Dans Vercel : **New Environment Variable**, nom `ANTHROPIC_API_KEY`, valeur la clé, environnements **Production + Preview**, cochez **Sensitive**.
+5. Vérifiez **Billing** : l'API est facturée séparément d'un abonnement Claude Pro/Max. Sans crédits API, la vérification répondra par une erreur.
+
+Sans cette clé, le site fonctionne normalement mais l'assistant `/verification` ne peut pas répondre (message de configuration).
+
 ### Règles importantes
 
 - Les valeurs ne doivent pas être entourées de guillemets dans Vercel.
