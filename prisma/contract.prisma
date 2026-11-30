@@ -1,0 +1,142 @@
+// use prisma-8
+
+model User {
+  id        Uuid     @id @onCreate(uuid())
+  email     String   @unique
+  name      String?
+  password  String
+  role      String   @default("EDITOR") // ADMIN, EDITOR, MODERATOR
+  articles  Article[]
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id       Uuid      @id @onCreate(uuid())
+  nameFr   String
+  nameEn   String
+  slug     String    @unique
+  articles Article[]
+}
+
+model Article {
+  id          Uuid     @id @onCreate(uuid())
+  slug        String   @unique
+  titleFr     String
+  titleEn     String?
+  contentFr   String
+  contentEn   String?
+  imageUrl    String?
+  isFeatured  Boolean  @default(false)
+  status      String   @default("DRAFT") // DRAFT, PUBLISHED
+  views       Int      @default(0)
+  publishedAt DateTime?
+  authorId    Uuid
+  author      User     @relation(fields: [authorId], references: [id])
+  categoryId  Uuid
+  category    Category @relation(fields: [categoryId], references: [id])
+  comments    Comment[]
+  reactions   ArticleReaction[]
+  createdAt   DateTime @default(now())
+}
+
+model Comment {
+  id         Uuid     @id @onCreate(uuid())
+  articleId  Uuid
+  article    Article  @relation(fields: [articleId], references: [id])
+  authorName String
+  authorEmail String?
+  content    String
+  status     String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  createdAt  DateTime @default(now())
+}
+
+model Event {
+  id          Uuid     @id @onCreate(uuid())
+  slug        String   @unique
+  title       String
+  city        String
+  country     String
+  date        String
+  category    String
+  description String
+  imageUrl    String
+  createdAt   DateTime @default(now())
+}
+
+model Country {
+  id          Uuid     @id @onCreate(uuid())
+  slug        String   @unique
+  name        String
+  region      String
+  description String
+  createdAt   DateTime @default(now())
+}
+
+model HonorsVote {
+  id          Uuid     @id @onCreate(uuid())
+  submissionId Uuid
+  category    String
+  fingerprint String
+  createdAt   DateTime @default(now())
+
+  @@unique([category, fingerprint])
+}
+
+model HallOfFame {
+  id          Uuid     @id @onCreate(uuid())
+  slug        String   @unique
+  numero      Int      @default(0)
+  name        String
+  country     String
+  domain      String
+  recordValue String
+  recordTitle String
+  description String
+  sourceUrl   String
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+}
+
+model SubjectProposal {
+  id          Uuid     @id @onCreate(uuid())
+  title       String
+  country     String?
+  description String
+  sourceUrl   String?
+  email       String?
+  status      String   @default("NEW") // NEW, REVIEWED, REJECTED
+  createdAt   DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id        Uuid     @id @onCreate(uuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model HonorsSubmission {
+  id            Uuid     @id @onCreate(uuid())
+  nomineeName   String
+  country       String?
+  category      String
+  justification String
+  email         String?
+  status        String   @default("SUBMITTED") // SUBMITTED, NOMINEE, REJECTED
+  createdAt     DateTime @default(now())
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @default(now())
+}
+
+model ArticleReaction {
+  id        Uuid    @id @onCreate(uuid())
+  articleId Uuid
+  article   Article @relation(fields: [articleId], references: [id])
+  type      String // like, inspiring, useful, strong
+  count     Int     @default(0)
+
+  @@unique([articleId, type])
+}

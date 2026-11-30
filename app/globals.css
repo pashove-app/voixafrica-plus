@@ -1,26 +1,190 @@
 @import "tailwindcss";
 
+/*
+ * Identité VoixAfrica+
+ * Rouge échantillonné sur le logo officiel : #E84818
+ */
+@theme {
+  --color-va-cream: #f5f1e8;
+  --color-va-dark: #0b0b0c;
+  --color-va-surface: #1a1a1a;
+  --color-va-red: #e84818;
+  --color-va-red-dark: #c93b12;
+  --color-va-amber: #f2a007;
+  --color-va-ink: #1a1a1a;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0b0c;
+  --foreground: #f5f1e8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #e84818;
+  color: #f5f1e8;
+}
+
+/* Bandeau EN DIRECT : défilement horizontal continu */
+@keyframes va-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: va-marquee 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Éditeur d'article (Tiptap) */
+.tiptap {
+  min-height: 320px;
+  padding: 1rem 1.25rem;
+  outline: none;
+  color: #f5f1e8;
+}
+.tiptap > * + * {
+  margin-top: 0.85rem;
+}
+.tiptap p {
+  line-height: 1.7;
+}
+.tiptap h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-top: 1.5rem;
+}
+.tiptap h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-top: 1.4rem;
+}
+.tiptap h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 1.2rem;
+}
+.tiptap ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.tiptap ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.tiptap li {
+  margin: 0.25rem 0;
+}
+.tiptap a {
+  color: #f2a007;
+  text-decoration: underline;
+}
+.tiptap blockquote {
+  border-left: 3px solid #e84818;
+  padding-left: 1rem;
+  color: #9ca3af;
+  font-style: italic;
+}
+.tiptap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 1rem 0;
+}
+.tiptap code {
+  background: #1a1a1a;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+}
+.tiptap pre {
+  background: #1a1a1a;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+}
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #4b5563;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Rendu public d'un article riche */
+.article-content {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: #d1d5db;
+}
+@media (min-width: 768px) {
+  .article-content {
+    font-size: 1.2rem;
+  }
+}
+.article-content > * + * {
+  margin-top: 1.25rem;
+}
+.article-content h2 {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-top: 2.4rem;
+}
+.article-content h3 {
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 2rem;
+}
+.article-content strong {
+  color: #ffffff;
+}
+.article-content a {
+  color: #f2a007;
+  text-decoration: underline;
+}
+.article-content ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.article-content ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.article-content li {
+  margin: 0.4rem 0;
+}
+.article-content img {
+  width: 100%;
+  border-radius: 1rem;
+  margin: 1.75rem 0;
+}
+.article-content blockquote {
+  border-left: 3px solid #e84818;
+  padding-left: 1.25rem;
+  color: #9ca3af;
+  font-style: italic;
 }

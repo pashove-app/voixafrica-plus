@@ -6,21 +6,51 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "node --env-file=.env prisma/seed.mjs",
+    "db:emit": "prisma contract emit",
+    "prebuild": "prisma contract emit",
+    "postinstall": "prisma skills sync || exit 0",
+    "tts": "docker compose -f tts-service/docker-compose.yml up -d --build",
+    "tts:down": "docker compose -f tts-service/docker-compose.yml down"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@prisma/client": "^7.10.1",
+    "@prisma/orm-postgres": "^8.0.0-rc.25",
+    "@tiptap/extension-image": "^3.35.1",
+    "@tiptap/extension-link": "^3.35.1",
+    "@tiptap/extension-placeholder": "^3.35.1",
+    "@tiptap/extension-underline": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^14.14.0",
+    "lenis": "^1.3.29",
+    "lucide-react": "^1.83.0",
     "next": "16.4.6",
+    "next-intl": "^4.16.2",
+    "pg": "^8.23.1",
+    "prisma": "^8.0.0-rc.36",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-responsive": "^10.0.1",
+    "sanitize-html": "^2.18.2",
+    "tailwind-merge": "^3.7.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

@@ -12,6 +12,15 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Fichiers générés par `prisma contract emit` / `prisma db update`.
+    "prisma/contract.d.ts",
+    "prisma/contract.json",
+    "migrations/**",
+    // Scripts synchronisés par les skills Prisma (non exécutés par l'app).
+    ".agents/**",
+    ".claude/**",
+    ".cursor/**",
+    ".devin/**",
   ]),
 ]);
 
