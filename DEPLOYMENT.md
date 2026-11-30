@@ -5,6 +5,12 @@ propre, ESLint affiche 0 erreur.
 
 > Le bambara et le wolof sont désactivés (`NEXT_PUBLIC_ENABLE_LOCAL_LANGUAGES=false`).
 > Ne configurez pas les services TTS sur Vercel pour le moment.
+>
+> **Hugging Face Spaces (2026)** : la création d'un Space Docker/Gradio sur
+> `cpu-basic` exige désormais un plan **PRO**. Un compte gratuit reçoit une
+> erreur `402`. Les options gratuites sont : Docker sur une machine contrôlée
+> (Mac/mini-PC/VM Oracle Always Free) ou un Space Gradio ZeroGPU avec un quota
+> très limité. Voir `tts-service/README.md`.
 
 ## 1. Variables d'environnement Vercel
 

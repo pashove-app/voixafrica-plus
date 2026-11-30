@@ -31,6 +31,29 @@ Tant que le site n'est pas monétisé, les modèles CC BY-NC sont utilisables ;
 dès qu'il génère des revenus, passez à Panga-Azazia ou à un modèle entraîné
 sur WAXAL.
 
+## Hugging Face Spaces : ce qui est possible en 2026
+
+Depuis juillet 2026, **Hugging Face exige un abonnement PRO** (ou Team /
+Enterprise) pour créer un nouveau Space **Docker** ou **Gradio** sur
+`cpu-basic`. Test effectué avec un compte gratuit :
+
+```json
+{"error":"Static Spaces are free for everyone, but hosting Gradio and Docker
+Spaces on free cpu-basic requires a PRO subscription."}
+```
+
+Les comptes gratuits peuvent seulement :
+
+- créer des **Static Spaces** (pas de serveur) ;
+- créer jusqu'à **2 Spaces Gradio ZeroGPU**, mais avec un quota GPU très
+  limité (quelques minutes par jour et par visiteur) : inadapté à un service
+  TTS public.
+
+Conclusion : pour un hébergement **réellement gratuit**, utilisez Docker sur
+une machine que vous contrôlez (Mac avec assez d'espace, mini-PC, ou VM
+gratuite type Oracle Cloud Always Free) et exposez-la en HTTPS. Pour un Space
+Hugging Face, il faut un plan PRO (~9 $/mois, sans frais par caractère).
+
 ## Démarrage
 
 Prérequis : Docker Desktop (Mac/Windows) ou Docker Engine + Compose (Linux).
