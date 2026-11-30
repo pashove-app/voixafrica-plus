@@ -32,7 +32,7 @@ export default async function AdminImagesPage({
       {error === "image" && (
         <p className="mt-6 rounded-xl border border-[#E84818]/40 bg-[#E84818]/10 px-4 py-3 text-sm text-[#E84818]">
           Une image n&apos;a pas pu être envoyée (JPEG, PNG, WebP ou AVIF,
-          5 Mo max).
+          4 Mo max).
         </p>
       )}
 

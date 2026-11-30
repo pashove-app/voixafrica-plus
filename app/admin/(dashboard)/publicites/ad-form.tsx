@@ -7,7 +7,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   champs: "Renseignez le nom et un emplacement valide.",
   lien: "Le lien de destination doit commencer par http:// ou https://.",
   image:
-    "Ajoutez un visuel valide (JPEG, PNG, WebP ou AVIF, 5 Mo maximum) ou une URL d'image.",
+    "Ajoutez un visuel valide (JPEG, PNG, WebP ou AVIF, 4 Mo maximum) ou une URL d'image.",
   dates: "Les dates de diffusion sont invalides ou la fin précède le début.",
 };
 
@@ -132,7 +132,7 @@ export default function AdForm({
           className="block w-full max-w-sm text-sm text-gray-400 file:mr-4 file:rounded-full file:border-0 file:bg-[#1A1A1A] file:px-4 file:py-2 file:text-sm file:font-bold file:text-white hover:file:bg-[#262626]"
         />
         <p className="mt-1 text-xs text-gray-500">
-          JPEG, PNG, WebP ou AVIF — 5 Mo maximum. En édition, laisser vide
+          JPEG, PNG, WebP ou AVIF — 4 Mo maximum. En édition, laisser vide
           conserve le visuel actuel.
         </p>
       </div>

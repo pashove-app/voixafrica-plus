@@ -10,7 +10,7 @@ const ERRORS: Record<string, string> = {
   champs: "Le titre et le contenu sont obligatoires.",
   slug: "Ce slug est déjà utilisé. Choisissez-en un autre.",
   categorie: "Choisissez une rubrique valide.",
-  image: "Image refusée : format non pris en charge ou fichier supérieur à 5 Mo.",
+  image: "Image refusée : format non pris en charge ou fichier supérieur à 4 Mo.",
   creation: "L’article n’a pas pu être créé. Réessayez.",
 };
 

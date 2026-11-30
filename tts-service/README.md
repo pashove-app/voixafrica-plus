@@ -8,7 +8,7 @@ et `TTS_WOLOF_URL` : aucun frais par caractère, aucune clé API obligatoire.
 
 | Langue | Modèle par défaut | Taille | Licence | Remarque |
 |---|---|---|---|---|
-| Bambara | `facebook/mms-tts-bam` (VITS) | ~145 Mo | **CC BY-NC 4.0** | Gratuit, rapide sur CPU, **non commercial** |
+| Bambara | `facebook/mms-tts-bam` (VITS) | ~144 Mo | **CC BY-NC 4.0** | Gratuit, rapide sur CPU, **non commercial** |
 | Bambara (alt.) | `ynnov/ekodi-bambara-tts` (VITS) | ~150 Mo | **CC BY-NC 4.0** | Même famille, voix différente |
 | Wolof | `CONCREE/Adia_TTS` (Parler-TTS, 0,9 B) | ~1,88 Go | **Apache 2.0** | Usage commercial autorisé ; GPU recommandé |
 | Wolof (alt.) | `bilalfaye/speecht5_tts_wolof` | ~500 Mo | MIT (à vérifier sur la fiche) | Plus léger, qualité à tester |
@@ -55,7 +55,7 @@ curl -X POST http://localhost:8082/predict \
   -d '{"text":"Péyu Senegaal mooy Dakar."}' --output wolof.wav
 ```
 
-Le premier démarrage télécharge les modèles (145 Mo pour le bambara, 1,88 Go
+Le premier démarrage télécharge les modèles (144 Mo pour le bambara, 1,88 Go
 pour le wolof) dans des volumes Docker. Comptez plusieurs minutes.
 
 ## Branchement sur le site
@@ -72,7 +72,7 @@ automatiquement ces services ; `GET /api/tts` renvoie `{"bm":true,"wo":true}`.
 
 ## Performances
 
-- **Bambara (VITS, 145 Mo)** : quelques secondes par phrase sur CPU. Idéal
+- **Bambara (VITS, 144 Mo)** : quelques secondes par phrase sur CPU. Idéal
   pour un petit serveur.
 - **Wolof (Adia, 0,9 B)** : prévu pour GPU (environ 20 s par phrase sur GPU
   selon la fiche du modèle). Sur CPU, comptez beaucoup plus lentement. Pour un

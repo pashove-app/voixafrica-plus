@@ -10,7 +10,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   url: "L'adresse du direct doit commencer par http:// ou https://.",
   liens:
     "Chaque réseau social doit avoir une adresse commençant par http:// ou https://.",
-  icone: "L'icône n'a pas pu être envoyée (JPEG, PNG, WebP ou AVIF, 5 Mo max).",
+  icone: "L'icône n'a pas pu être envoyée (JPEG, PNG, WebP ou AVIF, 4 Mo max).",
 };
 
 export default async function AdminSettingsPage({
@@ -296,7 +296,7 @@ export default async function AdminSettingsPage({
             />
           </div>
           <p className="mt-2 text-xs text-gray-500">
-            Image carrée recommandée (512 × 512), 5 Mo maximum. Sans nouvel
+            Image carrée recommandée (512 × 512), 4 Mo maximum. Sans nouvel
             envoi, l&apos;icône actuelle est conservée.
           </p>
         </div>

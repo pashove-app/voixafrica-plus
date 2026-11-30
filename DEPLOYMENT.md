@@ -98,6 +98,15 @@ build       : next build
 
 Aucune connexion base n'est nécessaire pendant le build.
 
+Notes Vercel :
+
+- Les images sont limitées à **4 Mo** (la limite de corps de requête Vercel est
+  4,5 Mo). Les anciens libellés « 5 Mo » ont été alignés.
+- Supabase est en `eu-west-1`. Si votre plan Vercel le permet, choisissez une
+  région proche (Dublin) pour réduire la latence ; sinon la région par défaut
+  fonctionne.
+- Les routes IA/TTS/WhatsApp déclarent `maxDuration = 60`.
+
 ## 4. Après le premier déploiement
 
 1. Ouvrez l'URL fournie par Vercel.

@@ -38,7 +38,7 @@ export default function ImagePicker({
           <>
             <ImagePlus size={28} className="text-gray-500" />
             <span className="mt-2 text-sm text-gray-400">
-              Choisir une image — JPEG, PNG, WebP ou AVIF (5 Mo max)
+              Choisir une image — JPEG, PNG, WebP ou AVIF (4 Mo max)
             </span>
           </>
         )}
@@ -69,8 +69,8 @@ export default function ImagePicker({
             return;
           }
 
-          if (file.size > 5 * 1024 * 1024) {
-            setError("Cette image dépasse 5 Mo.");
+          if (file.size > 4 * 1024 * 1024) {
+            setError("Cette image dépasse 4 Mo.");
             event.target.value = "";
             setPreview(null);
             setFileName(null);

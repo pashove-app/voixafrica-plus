@@ -146,7 +146,7 @@ docker compose up -d --build`}
           </pre>
           <p className="mt-2 text-xs text-gray-500">
             Prérequis : Docker. Le premier lancement télécharge les modèles
-            (145 Mo bambara, 1,88 Go wolof). Aucune clé API ni limite de
+            (144 Mo bambara, 1,88 Go wolof). Aucune clé API ni limite de
             caractères. Détails et licences : tts-service/README.md.
           </p>
         </div>

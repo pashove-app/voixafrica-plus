@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 
 const BUCKET = "media";
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
 const ALLOWED_TYPES = new Set([
   "image/jpeg",
   "image/png",
@@ -41,7 +41,7 @@ export async function uploadImage(
     throw new UploadError("Le fichier image est vide.");
   }
   if (file.size > MAX_BYTES) {
-    throw new UploadError("Image trop lourde : 5 Mo maximum.");
+    throw new UploadError("Image trop lourde : 4 Mo maximum.");
   }
 
   const extension = file.type.split("/")[1].replace("jpeg", "jpg");

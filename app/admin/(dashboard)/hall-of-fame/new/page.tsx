@@ -7,7 +7,7 @@ const ERRORS: Record<string, string> = {
   champs: "Vérifiez les champs obligatoires (description de 20 caractères minimum).",
   slug: "Ce slug est déjà utilisé.",
   source: "L'URL de la source doit commencer par http:// ou https://.",
-  image: "Le portrait n'a pas pu être envoyé (JPEG, PNG, WebP ou AVIF, 5 Mo max) ou l'URL est invalide.",
+  image: "Le portrait n'a pas pu être envoyé (JPEG, PNG, WebP ou AVIF, 4 Mo max) ou l'URL est invalide.",
 };
 
 export default async function NewRecordPage({

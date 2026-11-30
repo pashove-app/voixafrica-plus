@@ -1,6 +1,8 @@
 import { getSessionUser } from "@/lib/auth";
 import { UploadError, uploadArticleImage } from "@/lib/storage";
 
+export const maxDuration = 30;
+
 export async function POST(request: Request) {
   const user = await getSessionUser();
   if (!user || (user.role !== "ADMIN" && user.role !== "EDITOR")) {
