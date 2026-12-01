@@ -72,8 +72,7 @@ export async function POST(request: Request) {
     if (error instanceof FactCheckConfigError) {
       return Response.json(
         {
-          error:
-            "L'assistant de vérification n'est pas encore activé. Ajoutez ANTHROPIC_API_KEY dans le fichier .env puis redémarrez le serveur.",
+          error: error.message,
           code: "config",
         },
         { status: 503 },

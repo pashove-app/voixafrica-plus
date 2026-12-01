@@ -101,6 +101,31 @@ Wolof : capitale = péyu ; indépendance = independaas (ou « indépendance ») 
 
 Si un terme du glossaire ne correspond pas au sens de la phrase, utilise le mot français plutôt qu'un mot approximatif.`;
 
+function anthropicClient(): Anthropic {
+  const raw = process.env["ANTHROPIC_API_KEY"];
+  if (!raw) {
+    // En local, le SDK peut utiliser un profil `ant auth` / Claude Code.
+    return new Anthropic();
+  }
+
+  // Vercel peut conserver des guillemets ou des espaces collés par erreur.
+  const apiKey = raw.trim().replace(/^["']|["']$/g, "").trim();
+  if (!apiKey) return new Anthropic();
+
+  return new Anthropic({ apiKey });
+}
+
+function authErrorMessage(): string {
+  const raw = process.env["ANTHROPIC_API_KEY"]?.trim() ?? "";
+  if (!raw) {
+    return "ANTHROPIC_API_KEY est absente. Ajoutez une clé API Anthropic dans Vercel, puis redéployez.";
+  }
+  if (raw.includes("sk-ant-oat")) {
+    return "La valeur fournie est un jeton OAuth Claude Code, pas une clé API. Créez une clé sur console.anthropic.com → API Keys.";
+  }
+  return "ANTHROPIC_API_KEY est présente mais refusée par Anthropic. Vérifiez qu'il s'agit d'une clé API active (console.anthropic.com → API Keys) et que le compte dispose de crédits API.";
+}
+
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 6;
 const buckets = new Map<string, number[]>();
@@ -168,7 +193,7 @@ async function fetchFactCheck(
   question: string,
   responseLanguage: string,
 ): Promise<BaseResult> {
-  const client = new Anthropic();
+  const client = anthropicClient();
 
   let response;
   try {
@@ -200,8 +225,14 @@ Langue de réponse : ${responseLanguage}.
     });
   } catch (error) {
     if (error instanceof Anthropic.AuthenticationError) {
+      throw new FactCheckConfigError(authErrorMessage());
+    }
+    if (
+      error instanceof Anthropic.APIError &&
+      /credit balance|billing|quota|insufficient/i.test(error.message)
+    ) {
       throw new FactCheckConfigError(
-        "L'assistant de vérification n'est pas encore configuré (clé API manquante).",
+        "ANTHROPIC_API_KEY est valide, mais le compte Anthropic n'a plus de crédits API. Ajoutez des crédits dans console.anthropic.com → Billing, puis réessayez.",
       );
     }
     if (error instanceof Anthropic.RateLimitError) {
@@ -314,7 +345,7 @@ async function translateToLocal(
   }
 
   try {
-    const client = new Anthropic();
+    const client = anthropicClient();
     const response = await client.messages.create({
       model: TRANSLATION_MODEL,
       max_tokens: 8000,
