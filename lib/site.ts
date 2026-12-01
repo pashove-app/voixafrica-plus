@@ -1,6 +1,24 @@
+function normalizeSiteUrl(value: string | undefined): string | null {
+  if (!value) return null;
+
+  // Vercel peut contenir une valeur vide ou des guillemets collés par erreur.
+  const cleaned = value.trim().replace(/^["']|["']$/g, "");
+  if (!cleaned) return null;
+
+  try {
+    const url = new URL(cleaned);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    return `${url.origin}${url.pathname}`.replace(/\/+$/, "");
+  } catch {
+    return null;
+  }
+}
+
 const rawUrl =
-  process.env["NEXT_PUBLIC_SITE_URL"] ??
-  (process.env["VERCEL_URL"] ? `https://${process.env["VERCEL_URL"]}` : "http://localhost:3000");
+  normalizeSiteUrl(process.env["NEXT_PUBLIC_SITE_URL"]) ??
+  (process.env["VERCEL_URL"]
+    ? `https://${process.env["VERCEL_URL"]}`
+    : "http://localhost:3000");
 
 export const SITE_URL = rawUrl.replace(/\/+$/, "");
 
