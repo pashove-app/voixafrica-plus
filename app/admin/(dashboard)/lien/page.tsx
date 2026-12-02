@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { GRADIENTS } from "@/lib/gradients";
 import { getLinkContent } from "@/lib/link-content";
+import { getSiteSettings } from "@/lib/settings";
 
 export const instant = false;
 
@@ -21,9 +22,10 @@ export default async function AdminLinkPage({
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
   await connection();
-  const [{ saved, error }, content] = await Promise.all([
+  const [{ saved, error }, content, site] = await Promise.all([
     searchParams,
     getLinkContent(),
+    getSiteSettings(),
   ]);
 
   return (
@@ -128,6 +130,37 @@ export default async function AdminLinkPage({
                 </option>
               ))}
             </select>
+          </div>
+        </div>
+
+        <div>
+          <p className="mb-3 text-sm font-bold text-white">
+            Liens des réseaux sociaux
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              { key: "youtube", label: "YouTube", value: site.socials.youtube },
+              { key: "tiktok", label: "TikTok", value: site.socials.tiktok },
+              { key: "instagram", label: "Instagram", value: site.socials.instagram },
+              { key: "facebook", label: "Facebook", value: site.socials.facebook },
+              { key: "whatsapp", label: "WhatsApp", value: site.socials.whatsapp },
+            ].map((social) => (
+              <div key={social.key}>
+                <label
+                  htmlFor={`link-${social.key}-url`}
+                  className={LABEL}
+                >
+                  {social.label}
+                </label>
+                <input
+                  id={`link-${social.key}-url`}
+                  name={`${social.key}Url`}
+                  type="url"
+                  defaultValue={social.value}
+                  className={INPUT}
+                />
+              </div>
+            ))}
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { useInstalled } from "@/hooks/use-installed";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -17,16 +18,11 @@ function isIos(): boolean {
   return /iPhone|iPad|iPod/i.test(ua) || ipad;
 }
 
-function isInstalled(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(display-mode: standalone)").matches;
-}
-
 export default function InstallButton() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(
     null,
   );
-  const installed = useSyncExternalStore(subscribeNoop, isInstalled, () => false);
+  const installed = useInstalled();
   const ios = useSyncExternalStore(subscribeNoop, isIos, () => false);
 
   useEffect(() => {
@@ -38,13 +34,7 @@ export default function InstallButton() {
     return () => window.removeEventListener("beforeinstallprompt", onPrompt);
   }, []);
 
-  if (installed) {
-    return (
-      <p className="rounded-full border border-white/15 px-6 py-3 text-center text-sm text-white/70">
-        Application installée ✓
-      </p>
-    );
-  }
+  if (installed) return null;
 
   return (
     <button

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Logo from "@/components/logo";
 import LocaleSwitch from "@/components/locale-switch";
+import InstallGuideButton from "@/components/install-guide-button";
 import { useMessages } from "@/components/locale-provider";
 
 export default function MobileNav() {
@@ -75,16 +76,11 @@ export default function MobileNav() {
         ))}
       </nav>
 
-      <button
-        type="button"
-        onClick={() => {
-          setOpen(false);
-          window.dispatchEvent(new Event("va:open-install-guide"));
-        }}
+      <InstallGuideButton
+        label={messages.bottomNav.install}
+        onClick={() => setOpen(false)}
         className="mt-6 w-full rounded-2xl bg-[#E84818] px-5 py-3.5 text-sm font-bold text-white"
-      >
-        {messages.bottomNav.install}
-      </button>
+      />
 
       <div className="mt-8 flex gap-6 text-sm text-gray-500">
         <Link href="/a-propos" onClick={() => setOpen(false)}>

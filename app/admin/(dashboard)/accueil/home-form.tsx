@@ -156,12 +156,152 @@ export default function HomeForm({ content }: { content: HomeContent }) {
       encType="multipart/form-data"
       className="mt-8 space-y-8"
     >
-      <div className="rounded-2xl border border-[#F2A007]/30 bg-[#F2A007]/10 p-5 text-sm text-[#F2C15A]">
-        La une de l&apos;accueil est maintenant composée de trois articles.
-        Choisissez-les dans <a href="/admin/une" className="font-bold underline">À la une</a>.
-        Les réglages ci-dessous concernent uniquement les blocs Hall of Fame et
-        Pashove.
-      </div>
+      {content.hero.map((slide, index) => (
+        <fieldset
+          key={index}
+          className="space-y-4 rounded-2xl border border-gray-800 bg-[#111112] p-5"
+        >
+          <legend className="px-2 text-sm font-bold text-white">
+            Diapositive {index + 1}
+          </legend>
+
+          <ImageField
+            label="Image de fond"
+            urlName={`heroImageUrl${index}`}
+            fileName={`heroImage${index}`}
+            current={slide.image}
+          />
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <div>
+              <label className={LABEL} htmlFor={`hero-${index}-href`}>
+                Lien du bouton
+              </label>
+              <input
+                id={`hero-${index}-href`}
+                name={`heroHref${index}`}
+                defaultValue={slide.href}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label className={LABEL} htmlFor={`hero-${index}-kicker-fr`}>
+                Surtitre FR
+              </label>
+              <input
+                id={`hero-${index}-kicker-fr`}
+                name={`heroKickerFr${index}`}
+                defaultValue={slide.kickerFr}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label className={LABEL} htmlFor={`hero-${index}-kicker-en`}>
+                Surtitre EN
+              </label>
+              <input
+                id={`hero-${index}-kicker-en`}
+                name={`heroKickerEn${index}`}
+                defaultValue={slide.kickerEn}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label className={LABEL} htmlFor={`hero-${index}-title-fr`}>
+                Titre FR
+              </label>
+              <input
+                id={`hero-${index}-title-fr`}
+                name={`heroTitleFr${index}`}
+                defaultValue={slide.titleFr}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label className={LABEL} htmlFor={`hero-${index}-accent-fr`}>
+                Mot coloré FR
+              </label>
+              <input
+                id={`hero-${index}-accent-fr`}
+                name={`heroAccentFr${index}`}
+                defaultValue={slide.accentFr}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label className={LABEL} htmlFor={`hero-${index}-cta-fr`}>
+                Bouton FR
+              </label>
+              <input
+                id={`hero-${index}-cta-fr`}
+                name={`heroCtaFr${index}`}
+                defaultValue={slide.ctaFr}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label className={LABEL} htmlFor={`hero-${index}-title-en`}>
+                Titre EN
+              </label>
+              <input
+                id={`hero-${index}-title-en`}
+                name={`heroTitleEn${index}`}
+                defaultValue={slide.titleEn}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label className={LABEL} htmlFor={`hero-${index}-accent-en`}>
+                Mot coloré EN
+              </label>
+              <input
+                id={`hero-${index}-accent-en`}
+                name={`heroAccentEn${index}`}
+                defaultValue={slide.accentEn}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label className={LABEL} htmlFor={`hero-${index}-cta-en`}>
+                Bouton EN
+              </label>
+              <input
+                id={`hero-${index}-cta-en`}
+                name={`heroCtaEn${index}`}
+                defaultValue={slide.ctaEn}
+                className={INPUT}
+              />
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <label className={LABEL} htmlFor={`hero-${index}-sub-fr`}>
+                Sous-titre FR
+              </label>
+              <textarea
+                id={`hero-${index}-sub-fr`}
+                name={`heroSubtitleFr${index}`}
+                rows={2}
+                defaultValue={slide.subtitleFr}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label className={LABEL} htmlFor={`hero-${index}-sub-en`}>
+                Sous-titre EN
+              </label>
+              <textarea
+                id={`hero-${index}-sub-en`}
+                name={`heroSubtitleEn${index}`}
+                rows={2}
+                defaultValue={slide.subtitleEn}
+                className={INPUT}
+              />
+            </div>
+          </div>
+        </fieldset>
+      ))}
 
       <FeatureFields
         prefix="hall"

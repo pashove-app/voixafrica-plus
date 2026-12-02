@@ -193,7 +193,7 @@ body {
 @keyframes va-fade-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(var(--va-reveal-y, 18px));
   }
   to {
     opacity: 1;

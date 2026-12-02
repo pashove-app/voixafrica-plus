@@ -5,6 +5,7 @@ import {
   saveLinkContent,
   type LinkContent,
 } from "@/lib/link-content";
+import { getSiteSettings, saveSiteSettings } from "@/lib/settings";
 import {
   deleteUploadedImage,
   uploadImage,
@@ -20,6 +21,11 @@ function fileOf(form: FormData, name: string): File | null {
   return entry && typeof entry === "object" && "arrayBuffer" in entry
     ? (entry as File)
     : null;
+}
+
+function httpUrl(value: unknown, fallback: string): string {
+  const raw = String(value ?? "").trim();
+  return /^https?:\/\/\S+$/i.test(raw) ? raw : fallback;
 }
 
 function urlOr(value: unknown, fallback: string): string {
@@ -95,6 +101,18 @@ export async function POST(request: Request) {
     };
 
     await saveLinkContent(content);
+
+    const site = await getSiteSettings();
+    await saveSiteSettings({
+      ...site,
+      socials: {
+        youtube: httpUrl(form.get("youtubeUrl"), site.socials.youtube),
+        tiktok: httpUrl(form.get("tiktokUrl"), site.socials.tiktok),
+        instagram: httpUrl(form.get("instagramUrl"), site.socials.instagram),
+        facebook: httpUrl(form.get("facebookUrl"), site.socials.facebook),
+        whatsapp: httpUrl(form.get("whatsappUrl"), site.socials.whatsapp),
+      },
+    });
 
     for (const old of replaced) {
       await deleteUploadedImage(old).catch(() => {});

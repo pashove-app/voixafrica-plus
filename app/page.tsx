@@ -4,6 +4,7 @@ import Footer from "@/components/footer";
 import ScrollRevealText from "@/components/scroll-reveal-text";
 import ImmersiveSection from "@/components/image-morph-section";
 import ScrollProgress from "@/components/motion/scroll-progress";
+import HomeHero from "@/components/home-hero";
 import HomeFeatured from "@/components/home-featured";
 import AdSlot from "@/components/ad-slot";
 import StructuredData from "@/components/structured-data";
@@ -77,6 +78,28 @@ export default async function Home() {
   const messages = getMessages(locale);
   const content = await getHomeContent();
 
+  const slides = content.hero.map((slide) =>
+    locale === "en"
+      ? {
+          image: slide.image,
+          href: slide.href,
+          kicker: slide.kickerEn,
+          title: slide.titleEn,
+          accent: slide.accentEn,
+          subtitle: slide.subtitleEn,
+          cta: slide.ctaEn,
+        }
+      : {
+          image: slide.image,
+          href: slide.href,
+          kicker: slide.kickerFr,
+          title: slide.titleFr,
+          accent: slide.accentFr,
+          subtitle: slide.subtitleFr,
+          cta: slide.ctaFr,
+        },
+  );
+
   const hall = {
     image: content.hall.image,
     href: content.hall.href,
@@ -108,8 +131,8 @@ export default async function Home() {
         <StructuredData data={WEBSITE_LD} />
         <Header />
 
-        {/* Une éditoriale : trois articles choisis dans l'admin */}
-        <HomeFeatured />
+        {/* SCÈNE 1 : Hero pinné, 5 visuels et 5 messages au défilement */}
+        <HomeHero slides={slides} />
 
         {/* Encart publicitaire (régie) */}
         <Suspense fallback={null}>
@@ -122,6 +145,9 @@ export default async function Home() {
         <section className="min-h-[50vh] flex items-center justify-center bg-[#0B0B0C] border-b border-gray-800">
           <ScrollRevealText text={messages.home.scrollText} />
         </section>
+
+        {/* Une éditoriale : articles choisis dans l'admin */}
+        <HomeFeatured />
 
         {/* SCÈNE 4 : Hall of Fame (Immersion) */}
         <ImmersiveSection

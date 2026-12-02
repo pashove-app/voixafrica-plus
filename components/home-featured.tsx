@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Music2, Trophy } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { categoryImage } from "@/lib/category-images";
-import { gradientByKey } from "@/lib/gradients";
 import { getFeaturedArticles, type FeaturedArticle } from "@/lib/featured";
 import { getLocale } from "@/lib/locale.server";
 import { getMessages } from "@/lib/i18n";
@@ -94,58 +93,6 @@ function FeaturedCard({
   );
 }
 
-const DISCOVERY_CATEGORIES = [
-  { name: "Musique", slug: "musique", gradient: "amber" },
-  { name: "Sport", slug: "sport", gradient: "emerald" },
-] as const;
-
-function DiscoveryCard({
-  category,
-}: {
-  category: (typeof DISCOVERY_CATEGORIES)[number];
-}) {
-  const gradient = gradientByKey(category.gradient);
-  const tint =
-    category.gradient === "amber"
-      ? "from-[#F2A007]/45"
-      : "from-[#0E7A5F]/45";
-  const CategoryIcon = category.slug === "musique" ? Music2 : Trophy;
-  return (
-    <Link
-      href={`/rubriques/${category.slug}`}
-      className="group relative isolate flex h-full min-h-[260px] flex-col justify-end overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#111112] p-6 transition-transform duration-500 hover:scale-[1.01]"
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={categoryImage(category.slug)}
-        alt=""
-        loading="lazy"
-        className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.06]"
-      />
-      <div
-        className={`absolute inset-0 -z-10 bg-gradient-to-t ${tint} via-transparent to-transparent`}
-      />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0B0B0C] via-[#0B0B0C]/25 to-transparent" />
-      <CategoryIcon
-        size={150}
-        strokeWidth={0.8}
-        className="pointer-events-none absolute -right-5 top-3 -z-10 text-white/15"
-      />
-      <span
-        className={`self-start rounded-full px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] ${gradient.accent}`}
-      >
-        Rubrique
-      </span>
-      <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-white">
-        {category.name}
-      </h3>
-      <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-white/65">
-        Explorer la rubrique →
-      </p>
-    </Link>
-  );
-}
-
 export default async function HomeFeatured() {
   const [articles, locale] = await Promise.all([
     getFeaturedArticles(),
@@ -156,13 +103,6 @@ export default async function HomeFeatured() {
 
   const messages = getMessages(locale);
   const [first, ...rest] = articles;
-  const discoveries: (typeof DISCOVERY_CATEGORIES)[number][] = [];
-  for (const category of DISCOVERY_CATEGORIES) {
-    if (rest.length + discoveries.length >= 2) break;
-    discoveries.push(category);
-  }
-  const sideCount = rest.length + discoveries.length;
-
   return (
     <section className="mx-auto max-w-7xl px-4 pb-10 pt-7 md:px-6 md:pb-14 md:pt-10">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
@@ -189,14 +129,14 @@ export default async function HomeFeatured() {
 
       <div
         className={`grid gap-4 ${
-          sideCount > 0 ? "lg:grid-cols-[1.45fr_1fr]" : ""
+          rest.length > 0 ? "lg:grid-cols-[1.45fr_1fr]" : ""
         }`}
       >
         <div className="va-fade-up h-full">
           <FeaturedCard article={first} locale={locale} large />
         </div>
 
-        {sideCount > 0 && (
+        {rest.length > 0 && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
             {rest.slice(0, 2).map((article, index) => (
               <div
@@ -205,17 +145,6 @@ export default async function HomeFeatured() {
                 style={{ animationDelay: `${120 + index * 90}ms` }}
               >
                 <FeaturedCard article={article} locale={locale} large={false} />
-              </div>
-            ))}
-            {discoveries.map((category, index) => (
-              <div
-                key={category.slug}
-                className="va-fade-up"
-                style={{
-                  animationDelay: `${120 + (rest.length + index) * 90}ms`,
-                }}
-              >
-                <DiscoveryCard category={category} />
               </div>
             ))}
           </div>

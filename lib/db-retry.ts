@@ -1,8 +1,17 @@
 /** Erreurs de connexion transitoires (pooler Supabase, réseau). */
-export function isTransientDbError(error: unknown): boolean {
+function errorText(error: unknown, depth = 0): string {
+  if (!error || depth > 4) return "";
   const message = error instanceof Error ? error.message : String(error);
-  return /connection terminated|connection timeout|ECONNRESET|ETIMEDOUT|ECONNREFUSED|ENOTFOUND|EAI_AGAIN|getaddrinfo|socket hang up|DRIVER\./i.test(
-    message,
+  const cause =
+    error instanceof Error
+      ? errorText((error as Error & { cause?: unknown }).cause, depth + 1)
+      : "";
+  return `${message} ${cause}`;
+}
+
+export function isTransientDbError(error: unknown): boolean {
+  return /connection terminated|connection timeout|ECONNRESET|ETIMEDOUT|ECONNREFUSED|ENOTFOUND|EAI_AGAIN|getaddrinfo|socket hang up|CONTRACT\.MARKER_READ_FAILED|DRIVER\./i.test(
+    errorText(error),
   );
 }
 

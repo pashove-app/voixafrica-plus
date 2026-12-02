@@ -20,12 +20,12 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/hall-of-fame` },
 };
 
-const DOMAIN_COLORS: Record<string, string> = {
-  Athlétisme: "from-[#E84818]/30",
-  Football: "from-[#25D366]/20",
-  Économie: "from-[#F2A007]/25",
-  Littérature: "from-[#8B5CF6]/20",
-  Environnement: "from-[#22C55E]/20",
+const DOMAIN_OVERLAYS: Record<string, string> = {
+  Athlétisme: "from-[#E84818]/90 via-[#7A1F09]/45",
+  Football: "from-[#0E7A5F]/90 via-[#073B2E]/45",
+  Économie: "from-[#F2A007]/85 via-[#5C3A00]/40",
+  Littérature: "from-[#5B21B6]/90 via-[#2E1065]/45",
+  Environnement: "from-[#0E7A5F]/85 via-[#073B2E]/40",
 };
 
 export default async function HallOfFamePage({
@@ -121,39 +121,52 @@ export default async function HallOfFamePage({
                 <Reveal key={record.id} delay={Math.min(index, 6) * 0.04}>
                   <Link
                     href={`/hall-of-fame/${record.slug}`}
-                    className="group relative block overflow-hidden rounded-3xl border border-gray-800 bg-gradient-to-br to-[#0B0B0C] p-6 transition-colors hover:border-[#E84818] md:p-8"
+                    className="group relative flex min-h-[390px] flex-col justify-end overflow-hidden rounded-3xl border border-gray-800 bg-[#111112] p-6 transition-all hover:border-[#E84818] md:min-h-[430px] md:p-8"
                   >
-                    <div
-                      className={`absolute inset-0 bg-gradient-to-br ${DOMAIN_COLORS[record.domain] ?? "from-white/5"} to-transparent opacity-70`}
-                    />
-                    <div className="relative">
-                      {record.imageUrl && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={record.imageUrl}
-                          alt={record.name}
-                          loading="lazy"
-                          className="mb-5 h-52 w-full rounded-2xl object-cover object-top"
-                        />
-                      )}
-                      <div className="flex items-start justify-between gap-4">
-                        <p className="text-xs font-bold uppercase tracking-[0.3em] text-gray-500">
-                          {String(record.numero).padStart(2, "0")}
-                        </p>
-                        <p className="text-xs uppercase tracking-widest text-gray-400">
-                          {record.country} · {record.domain}
-                        </p>
+                    {record.imageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={record.imageUrl}
+                        alt={record.name}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1200ms] group-hover:scale-[1.05]"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 bg-gradient-to-br from-[#1A1A1A] to-[#0B0B0C]">
+                        <span className="absolute right-6 top-24 text-[7rem] font-black leading-none text-white/[0.06] md:text-[9rem]">
+                          {record.name
+                            .split(" ")
+                            .slice(0, 2)
+                            .map((part) => part.charAt(0))
+                            .join("")}
+                        </span>
                       </div>
-                      <h2 className="mt-4 text-3xl font-extrabold tracking-tight">
+                    )}
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-t ${DOMAIN_OVERLAYS[record.domain] ?? "from-[#0B0B0C]/90 via-[#0B0B0C]/40"} to-transparent`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-transparent" />
+
+                    <div className="relative flex items-start justify-between gap-4">
+                      <span className="rounded-full border border-white/20 bg-black/25 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/80 backdrop-blur">
+                        Record {String(record.numero).padStart(2, "0")}
+                      </span>
+                      <p className="text-right text-[10px] font-bold uppercase tracking-widest text-white/70">
+                        {record.country} · {record.domain}
+                      </p>
+                    </div>
+
+                    <div className="relative mt-auto pt-16">
+                      <h2 className="text-3xl font-extrabold tracking-tight text-white drop-shadow-lg md:text-4xl">
                         {record.name}
                       </h2>
-                      <p className="mt-2 text-sm text-gray-400">
+                      <p className="mt-2 text-sm text-white/75">
                         {record.recordTitle}
                       </p>
-                      <p className="mt-4 text-2xl font-extrabold text-[#F2A007]">
+                      <p className="mt-3 text-2xl font-extrabold text-[#F2A007] md:text-3xl">
                         {record.recordValue}
                       </p>
-                      <span className="mt-4 inline-block text-sm font-bold text-[#E84818]">
+                      <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-white transition-transform group-hover:translate-x-0.5">
                         Voir la fiche et la source →
                       </span>
                     </div>

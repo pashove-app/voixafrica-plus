@@ -16,7 +16,7 @@ export default function Header() {
           <Logo size={30} />
         </Link>
         <HeaderNav />
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="flex items-center gap-4">
           <Link href="/recherche" aria-label="Rechercher" className="text-gray-300 hover:text-white"><Search size={20} /></Link>
           <LocaleSwitch />
         </div>

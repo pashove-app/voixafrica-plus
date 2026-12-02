@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import InstallButton from "@/components/install-button";
 import InstallGuideButton from "@/components/install-guide-button";
+import InstallOnly from "@/components/install-only";
 import SocialIcon, { type SocialKey } from "@/components/social-icon";
 import AdSlot from "@/components/ad-slot";
 import FooterSocials from "@/components/footer-socials";
@@ -160,17 +161,20 @@ export default async function LinkPage() {
           )}
         </div>
 
-        <div className="mt-7 grid gap-3 sm:grid-cols-2">
-          <InstallButton />
-          <InstallGuideButton
-            label="Guide d'installation animé"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-4 text-sm font-bold text-white backdrop-blur transition-colors hover:bg-white/10"
-          />
-        </div>
+        <InstallOnly>
+          <div className="mt-7 grid gap-3 sm:grid-cols-2">
+            <InstallButton />
+            <InstallGuideButton
+              label="Guide d'installation animé"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-4 text-sm font-bold text-white backdrop-blur transition-colors hover:bg-white/10"
+            />
+          </div>
+        </InstallOnly>
 
         <AdSlot placement="LINK" className="mt-4" />
 
         {/* Installer l'application */}
+        <InstallOnly>
         <Reveal className="mt-8">
           <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#E84818]/20 via-[#111112] to-[#0B0B0C] p-6">
             <div className="grid items-center gap-6 sm:grid-cols-[1fr_140px]">
@@ -209,6 +213,7 @@ export default async function LinkPage() {
             </div>
           </div>
         </Reveal>
+        </InstallOnly>
 
         {/* Actions */}
         <h2 className="mt-10 text-xs font-bold uppercase tracking-[0.3em] text-gray-500">

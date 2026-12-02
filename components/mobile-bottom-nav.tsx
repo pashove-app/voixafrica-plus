@@ -77,7 +77,9 @@ export default function MobileBottomNav() {
           className="flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-2xl px-2 py-2.5 text-[11px] font-bold text-gray-500 transition-colors hover:text-white"
         >
           <LayoutGrid size={18} />
-          <span className="truncate">{messages.bottomNav.menu}</span>
+          <span className="whitespace-nowrap text-[9px]">
+            {messages.bottomNav.menu}
+          </span>
         </button>
       </div>
     </nav>,
