@@ -19,6 +19,8 @@ import {
   Home,
   Bot,
   Image as ImageIcon,
+  Star,
+  Link2,
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import Logo from "@/components/logo";
@@ -34,7 +36,9 @@ const NAV = [
   { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard },
   { href: "/admin/articles", label: "Articles", icon: Newspaper },
   { href: "/admin/accueil", label: "Page d'accueil", icon: Home },
+  { href: "/admin/une", label: "À la une", icon: Star },
   { href: "/admin/images", label: "Images des pages", icon: ImageIcon },
+  { href: "/admin/lien", label: "Page /link", icon: Link2 },
   { href: "/admin/comments", label: "Commentaires", icon: MessageSquare },
   { href: "/admin/settings", label: "Réglages", icon: Settings },
   { href: "/admin/propositions", label: "Propositions", icon: Inbox },

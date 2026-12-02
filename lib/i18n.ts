@@ -91,6 +91,15 @@ const fr = {
     contact: "Contact",
     propose: "Proposer un sujet",
   },
+  bottomNav: {
+    home: "Accueil",
+    news: "Actualités",
+    tv: "TV",
+    honors: "Honors",
+    menu: "Plus",
+    search: "Recherche",
+    install: "Installer l'application",
+  },
   footer: {
     tagline: "La voix qui vous informe, vous inspire et vous propulse.",
     newsletter: "Newsletter",
@@ -281,6 +290,15 @@ const en: MessagesShape = {
     about: "About",
     contact: "Contact",
     propose: "Suggest a story",
+  },
+  bottomNav: {
+    home: "Home",
+    news: "News",
+    tv: "TV",
+    honors: "Honors",
+    menu: "More",
+    search: "Search",
+    install: "Install the app",
   },
   footer: {
     tagline: "The voice that informs, inspires and propels you.",

@@ -188,3 +188,25 @@ body {
   color: #9ca3af;
   font-style: italic;
 }
+
+/* Entrée des cartes de une : CSS pur, visible même avant hydratation. */
+@keyframes va-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.va-fade-up {
+  animation: va-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .va-fade-up {
+    animation: none;
+  }
+}

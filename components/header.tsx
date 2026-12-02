@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import Logo from "@/components/logo";
 import MobileNav from "@/components/mobile-nav";
+import MobileBottomNav from "@/components/mobile-bottom-nav";
 import HeaderNav from "@/components/header-nav";
 import LocaleSwitch from "@/components/locale-switch";
 import LiveBanner from "@/components/live-banner";
@@ -15,16 +16,19 @@ export default function Header() {
           <Logo size={30} />
         </Link>
         <HeaderNav />
-        <div className="flex items-center gap-4">
+        <div className="hidden items-center gap-4 md:flex">
           <Link href="/recherche" aria-label="Rechercher" className="text-gray-300 hover:text-white"><Search size={20} /></Link>
           <LocaleSwitch />
-          <MobileNav />
         </div>
       </div>
 
       <Suspense fallback={null}>
         <LiveBanner />
       </Suspense>
+
+      {/* Drawer mobile + barre de navigation basse (portails hors header). */}
+      <MobileNav />
+      <MobileBottomNav />
     </header>
   );
 }

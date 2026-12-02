@@ -11,6 +11,7 @@ export async function GET() {
         text: settings.pwa.text,
         iconUrl: settings.pwa.iconUrl,
       },
+      socials: settings.socials,
     },
     {
       headers: { "Cache-Control": "public, max-age=60, s-maxage=300" },

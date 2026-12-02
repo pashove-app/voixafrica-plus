@@ -19,9 +19,13 @@ export default async function AdminHomePage({
         Page d&apos;accueil
       </h1>
       <p className="mt-2 text-sm text-gray-400">
-        Les 5 diapositives du carrousel, les blocs Hall of Fame et Pashove :
-        images, textes FR/EN et liens. Les modifications sont immédiates sur le
-        site public.
+        Les deux grands blocs de l&apos;accueil (Hall of Fame et Pashove) :
+        images, textes FR/EN et liens. Les trois articles de la une se
+        choisissent dans{" "}
+        <a href="/admin/une" className="font-bold text-[#F2A007] hover:underline">
+          À la une
+        </a>
+        .
       </p>
 
       {saved && (

@@ -3,10 +3,8 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ScrollRevealText from "@/components/scroll-reveal-text";
 import ImmersiveSection from "@/components/image-morph-section";
-import LatestArticles from "@/components/latest-articles";
-import Reveal from "@/components/motion/reveal";
 import ScrollProgress from "@/components/motion/scroll-progress";
-import HomeHero from "@/components/home-hero";
+import HomeFeatured from "@/components/home-featured";
 import AdSlot from "@/components/ad-slot";
 import StructuredData from "@/components/structured-data";
 import { Suspense } from "react";
@@ -79,28 +77,6 @@ export default async function Home() {
   const messages = getMessages(locale);
   const content = await getHomeContent();
 
-  const slides = content.hero.map((slide) =>
-    locale === "en"
-      ? {
-          image: slide.image,
-          href: slide.href,
-          kicker: slide.kickerEn,
-          title: slide.titleEn,
-          accent: slide.accentEn,
-          subtitle: slide.subtitleEn,
-          cta: slide.ctaEn,
-        }
-      : {
-          image: slide.image,
-          href: slide.href,
-          kicker: slide.kickerFr,
-          title: slide.titleFr,
-          accent: slide.accentFr,
-          subtitle: slide.subtitleFr,
-          cta: slide.ctaFr,
-        },
-  );
-
   const hall = {
     image: content.hall.image,
     href: content.hall.href,
@@ -132,8 +108,8 @@ export default async function Home() {
         <StructuredData data={WEBSITE_LD} />
         <Header />
 
-        {/* SCÈNE 1 : Hero pinné, 5 visuels et 5 messages au défilement */}
-        <HomeHero slides={slides} />
+        {/* Une éditoriale : trois articles choisis dans l'admin */}
+        <HomeFeatured />
 
         {/* Encart publicitaire (régie) */}
         <Suspense fallback={null}>
@@ -145,29 +121,6 @@ export default async function Home() {
         {/* SCÈNE 2 : Le texte animé (Scrollytelling) */}
         <section className="min-h-[50vh] flex items-center justify-center bg-[#0B0B0C] border-b border-gray-800">
           <ScrollRevealText text={messages.home.scrollText} />
-        </section>
-
-        {/* SCÈNE 3 : La grille d'articles (Connectée à Supabase) */}
-        <section className="py-24 px-6 max-w-7xl mx-auto">
-          <Reveal className="flex items-center gap-4 mb-12" y={20}>
-            <div className="h-1 w-16 bg-[#E84818]"></div>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white uppercase">
-              {messages.home.featured}
-            </h2>
-          </Reveal>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Suspense
-              fallback={[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className="h-96 animate-pulse rounded-2xl border border-gray-800 bg-[#1A1A1A]"
-                />
-              ))}
-            >
-              <LatestArticles />
-            </Suspense>
-          </div>
         </section>
 
         {/* SCÈNE 4 : Hall of Fame (Immersion) */}
